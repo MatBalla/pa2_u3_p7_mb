@@ -1,11 +1,11 @@
 package ec.edu.uce.avanzada.domain.model;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,7 +25,7 @@ public class Pasaporte {
     @Column(name = "pasa_fecha_emision")
     private LocalDateTime fechaEmision;
 
-    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
     @JoinColumn(name = "pasa_id_persona")
     private Persona persona;
 
@@ -55,8 +55,7 @@ public class Pasaporte {
     }
     @Override
     public String toString() {
-        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + ", persona=" + persona
-                + "]";
+        return "Pasaporte [id=" + id + ", numero=" + numero + ", fechaEmision=" + fechaEmision + "]";
     }
 
     

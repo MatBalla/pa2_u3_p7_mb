@@ -27,35 +27,11 @@ public class Main implements QuarkusApplication{
     @Override
     public int run(String... args) throws Exception {
         System.out.println("Quarkus creada");
-
-        //Insertar una persona sin pasaporte
-        /*
-        Persona p1 = new Persona();
-        p1.setCedula("1750114603");
-        p1.setNombre("Edison");
-        this.personaService.insertar(p1);
-         */
-
-        //Insertar persona con pasaporte
-        /*
-         Persona p2 = new Persona();
-        p2.setCedula("1734523434");
-        p2.setNombre("Pedro");
-        //this.personaService.insertar(p2); //comento pero tengo que generarun desencadenamiento en cascada
-
-        Pasaporte pas2 = new Pasaporte();
-        pas2.setFechaEmision(LocalDateTime.now());
-        pas2.setNumero("efnjrkjsjn123123");
-        pas2.setPersona(p2);
-        this.pasaporteService.insertar(pas2);
-         */
-        /*
-        Persona persona = this.personaService.buscarId(2);
-        System.out.println(persona.toString());
-         */
         
-        Pasaporte pass = this.pasaporteService.buscarId(2);
-        System.out.println(pass.toString());
+        Pasaporte pass = this.pasaporteService.buscarId(1);
+
+        System.out.println(pass.getNumero());
+        System.out.println(pass.getFechaEmision());
 
 
 
