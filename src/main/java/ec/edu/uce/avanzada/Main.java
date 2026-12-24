@@ -40,35 +40,34 @@ public class Main implements QuarkusApplication{
         System.out.println("Quarkus creada");
         
        List<Pedido> pedidos1 = new ArrayList<>();
-       /*
+       
        Cliente c1 = new Cliente();
        c1.setNombre("Juan");
        c1.setCedula("171921988");
        c1.setPedidos(pedidos1); 
        this.clienteService.guardar(c1);
        
-       
        Pedido p1 = new Pedido();
        p1.setCliente(c1);
        p1.setFecha(LocalDate.now());
        p1.setNumero("1");
+       pedidos1.add(p1);
        this.pedidoService.guardar(p1);
-         */
-        /*
-       Cliente c1 = this.clienteService.buscar(1);
-       c1.setPedidos(pedidos1); 
 
        Pedido p2 = new Pedido();
        p2.setCliente(c1);
        p2.setFecha(LocalDate.now());
        p2.setNumero("2");
+       pedidos1.add(p2);
        this.pedidoService.guardar(p2);
-         */
 
-       Cliente c1 = this.clienteService.buscar(1);
-       Pedido p2 = new Pedido();
-       p2.setNumero("2");
-       this.pedidoService.actualizar(p2);
+       Pedido p3 = new Pedido();
+       p3.setCliente(c1);
+       p3.setFecha(LocalDate.now());
+       p3.setNumero("3");
+       pedidos1.add(p3);
+       this.pedidoService.guardar(p3);
+    
 
         return 0;
     }
