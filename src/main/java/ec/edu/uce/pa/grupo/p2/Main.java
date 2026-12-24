@@ -26,33 +26,12 @@ public class Main implements QuarkusApplication{
     @Override
     public int run(String... args) throws Exception {
         System.out.println("Quarkus creado");
-/*
-        Vehiculo v1 = new Vehiculo();
-        v1.setMarca("Mitsubishi");
-        v1.setModelo("Lancer Evolution IX");
-        v1.setPrecio(30.000);
-        this.vehiculoService.guardar(v1);
-
-
-        Vehiculo v2 = new Vehiculo();
-        v2.setMarca("Nissan");
-        v2.setModelo("GTR");
-        v2.setPrecio(500.000);
-        //this.vehiculoService.guardar(v2);
-
-        Matricula m1 = new Matricula();
-        m1.setTicket(002);
-        m1.setLocalDateTime(LocalDateTime.now());
-        m1.setVehiculo(v2);
-        this.matriculaService.guardar(m1);
- */
-
-
-        Vehiculo vehiculo = this.vehiculoService.buscar(1);
-        System.out.println(vehiculo.toString());
 
         Matricula matricula = this.matriculaService.buscar(1);
-        System.out.println(matricula.toString());
+        System.out.println(matricula.getTicket());
+        System.out.println(matricula.getLocalDateTime());
+
+
 
 
         return 0;
