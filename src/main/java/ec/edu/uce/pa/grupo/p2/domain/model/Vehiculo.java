@@ -29,15 +29,6 @@ public class Vehiculo {
     @Column(name="vehi_precio")
     private Double precio;
 
-    //Clase Padre -> Agencia
-    //Clase hija -> Vehiculo
-    //Una agencia tiene muchos vehiculos
-    //Uno a muchos
-
-    @ManyToOne
-    @JoinColumn(name = "agen_id_vehiculo")
-    private Agencia agencia;
-
     
 
     public Integer getId() {
@@ -84,15 +75,6 @@ public class Vehiculo {
 
     public void setPrecio(Double precio) {
         this.precio = precio;
-    }
-
-
-    public Agencia getAgencia() {
-        return agencia;
-    }
-
-    public void setAgencia(Agencia agencia) {
-        this.agencia = agencia;
     }
 
 
